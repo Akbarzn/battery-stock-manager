@@ -1,0 +1,49 @@
+#!/usr/bin/env php
+<?php
+
+/*
+ * --------------------------------------------------------------------
+ * CodeIgniter command-line tools (spark)
+ * --------------------------------------------------------------------
+ * Pola entry point CodeIgniter 4.5: memuat Boot.php lalu
+ * Boot::bootSpark(). File system/bootstrap.php sudah tidak dipakai
+ * sejak 4.5 (lihat upgrade_450).
+ */
+
+use CodeIgniter\Boot;
+use Config\Paths;
+
+// Refuse to run when called from php-cgi
+if (str_starts_with(PHP_SAPI, 'cgi')) {
+    exit("The cli tool is not supported when running php-cgi. It needs php-cli to function!\n\n");
+}
+
+$minPhpVersion = '8.2';
+if (version_compare(PHP_VERSION, $minPhpVersion, '<')) {
+    exit(sprintf(
+        'Your PHP version must be %s or higher to run CodeIgniter. Current version: %s',
+        $minPhpVersion,
+        PHP_VERSION,
+    ));
+}
+
+// We want errors to be shown when using it from the CLI.
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
+
+// Path to the front controller (public/index.php).
+// FCPATH harus menunjuk ke folder public — dipakai `spark serve`
+// sebagai document root.
+define('FCPATH', __DIR__ . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR);
+
+// Location of the Paths config file.
+$pathsPath = __DIR__ . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR . 'Config' . DIRECTORY_SEPARATOR . 'Paths.php';
+
+// Load our paths
+require $pathsPath;
+$paths = new Paths();
+
+// Load the framework bootstrap file.
+require $paths->systemDirectory . '/Boot.php';
+
+exit(Boot::bootSpark($paths));
