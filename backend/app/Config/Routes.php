@@ -18,6 +18,16 @@ $routes->setAutoRoute(false);
 
 $routes->group('api', static function ($routes) {
     // ------------------------------------------------------------------
+    // Preflight CORS — router CI4 melempar 404 untuk OPTIONS tanpa
+    // route, sebelum CorsFilter sempat menjawab. Route ini membuat
+    // semua path /api/* cocok untuk OPTIONS; CorsFilter (global
+    // before) mengembalikan 204 + header Access-Control-* sebelum
+    // controller jalan. Ditaruh di luar grup auth supaya preflight
+    // tidak tertahan JWT.
+    // ------------------------------------------------------------------
+    $routes->options('(.+)', static fn () => response()->setStatusCode(204));
+
+    // ------------------------------------------------------------------
     // Auth — terbuka (tanpa token)
     // ------------------------------------------------------------------
     $routes->post('auth/login', 'Api\AuthController::login');
