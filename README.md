@@ -1,11 +1,6 @@
 # Battery Stock Manager
 
-Sistem internal stok & produksi baterai — **aplikasi demo portofolio** untuk
-persiapan lamaran MagangHub (stack: CodeIgniter 4 + SQL Server + React).
-
-> **Bukan sistem asli perusahaan mana pun.** Nama produk sengaja generik
-> (jenis + spesifikasi, mis. "Aki Basah NS40 12V 32Ah") dan semua data
-> adalah data contoh. Tidak ada merek dagang yang dipakai.
+Sistem internal stok & produksi baterai (stack: CodeIgniter 4 + SQL Server + React).
 
 ## Teknologi
 
