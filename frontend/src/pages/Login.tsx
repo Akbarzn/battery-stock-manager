@@ -87,18 +87,6 @@ export default function Login() {
           </button>
         </form>
 
-        <div className="mt-4 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm text-slate-300">
-          <p className="font-semibold text-white">Akun demo</p>
-          <p className="mt-1">
-            Email: <code className="text-amber-400">admin@demo.local</code>
-            <br />
-            Password: <code className="text-amber-400">demo1234</code>
-          </p>
-          <p className="mt-2 text-xs text-slate-400">
-            Akun ini hanya untuk demo. Jangan dipakai di luar demo.
-          </p>
-        </div>
-
         {isDemoMode ? (
           <p className="mt-3 text-center text-xs text-amber-400">
             Mode Demo aktif — login memakai data contoh di browser, tanpa server.
